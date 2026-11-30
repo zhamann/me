@@ -19,6 +19,7 @@ perf = "error"
 
 [lint.rules]
 "jsx-a11y/prefer-tag-over-role" = "off"
+"jsx-a11y/control-has-associated-label" = "off"
 "react-perf/*" = "off"
 "no-underscore-dangle" = "off"
 "@typescript-eslint/consistent-return" = "off"
