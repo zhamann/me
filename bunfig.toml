@@ -1,114 +1,91 @@
-# Vite loads .env files itself. Bun loading them too would put local settings into
-# tests and scripts.
 env = false
 
 [install]
-# Each package sees only the dependencies it declares.
-linker = "isolated"
-# Only install versions published at least 24 hours ago.
 minimumReleaseAge = 86400
+linker = "isolated"
 
 [test]
-# Random order exposes tests that depend on each other.
 randomize = true
 
 [lint]
 typeAware = true
 maxWarnings = 0
-# shadcn CLI output stays as generated.
 ignorePatterns = ["/src/components/ui/", "/src/hooks/use-mobile.ts"]
 
 [lint.categories]
 correctness = "error"
+suspicious = "error"
+perf = "error"
 
-# The recommended rules of ESLint, typescript-eslint, and react-hooks. They're all
-# listed because Bun's own defaults leave some out, make many of them warnings,
-# and allow more. The pattern (?!) matches nothing, so `_` names count as unused.
 [lint.rules]
-# The project cards' text is their label, but nested deeper than this looks.
-"jsx-a11y/control-has-associated-label" = "off"
-"for-direction" = "error"
-"no-async-promise-executor" = "error"
+"jsx-a11y/prefer-tag-over-role" = "off"
+"react-perf/*" = "off"
+"no-underscore-dangle" = "off"
+"@typescript-eslint/consistent-return" = "off"
+"bun/no-restricted-text" = ["error", { patterns = [{ pattern = '^(?!(?://|/\*)[\s*!]*(?:WARNING:|eslint-|oxlint-|@ts-|prettier-ignore|[@#]__PURE__|/\s*<reference))[\s\S]', in = ["comments"], message = "Remove this comment; express meaning in code and rationale in the PR. Keep tool directives and single-line WARNING: comments for dangerous recurring footguns." }] }]
+"max-lines" = ["warn", { max = 500, skipBlankLines = false, skipComments = false }]
+"no-restricted-syntax" = ["error", { selector = 'CallExpression[callee.property.name="catch"] > :function[body.type="BlockStatement"][body.body.length=0]', message = "Don't swallow a rejection; handle it or let it fail." }]
 "no-case-declarations" = "error"
-"no-compare-neg-zero" = "error"
-"no-cond-assign" = "error"
 "no-constant-binary-expression" = ["error", { allowLiteralToggle = false }]
-"no-constant-condition" = "error"
-"no-control-regex" = "error"
-"no-debugger" = "error"
-"no-delete-var" = "error"
-"no-dupe-else-if" = "error"
-"no-duplicate-case" = "error"
-"no-empty" = "error"
-"no-empty-character-class" = "error"
+"no-empty" = ["error", { allowEmptyCatch = false }]
 "no-empty-pattern" = ["error", { allowObjectPatternsAsParameters = false }]
-"no-empty-static-block" = "error"
-"no-ex-assign" = "error"
-"no-extra-boolean-cast" = "error"
 "no-fallthrough" = ["error", { commentPattern = "(?i:falls?\\s?through)" }]
-"no-global-assign" = "error"
-"no-invalid-regexp" = "error"
-"no-irregular-whitespace" = ["error", { skipComments = false, skipRegExps = false, skipTemplates = false, skipJSXText = false }]
+"no-irregular-whitespace" = ["error", { skipStrings = true, skipComments = false, skipTemplates = false, skipJSXText = false, skipRegExps = false }]
 "no-loss-of-precision" = ["error", { ignoreDecimals = false }]
-"no-misleading-character-class" = "error"
-"no-nonoctal-decimal-escape" = "error"
 "no-octal" = "error"
 "no-prototype-builtins" = "error"
 "no-regex-spaces" = "error"
-"no-self-assign" = "error"
-"no-shadow-restricted-names" = "error"
-"no-sparse-arrays" = "error"
-"no-unassigned-vars" = "error"
-"no-unexpected-multiline" = "error"
-"no-unsafe-finally" = "error"
-"no-unsafe-optional-chaining" = "error"
-"no-unused-labels" = "error"
 "no-unused-private-class-members" = "error"
 "no-useless-assignment" = "error"
-"no-useless-backreference" = "error"
-"no-useless-catch" = "error"
-"no-useless-escape" = "error"
 "no-var" = "error"
 "prefer-const" = "error"
 "prefer-rest-params" = "error"
 "prefer-spread" = "error"
-"preserve-caught-error" = "error"
-"require-yield" = "error"
-"use-isnan" = "error"
-"valid-typeof" = "error"
+"react-hooks/unsupported-syntax" = "error"
+"react-hooks/config" = "error"
+"react-hooks/gating" = "error"
 "@typescript-eslint/ban-ts-comment" = "error"
 "@typescript-eslint/no-array-constructor" = "error"
-"@typescript-eslint/no-duplicate-enum-values" = "error"
 "@typescript-eslint/no-empty-object-type" = "error"
 "@typescript-eslint/no-explicit-any" = "error"
-"@typescript-eslint/no-extra-non-null-assertion" = "error"
-"@typescript-eslint/no-misused-new" = "error"
 "@typescript-eslint/no-namespace" = ["error", { allowDeclarations = false }]
-"@typescript-eslint/no-non-null-asserted-optional-chain" = "error"
 "@typescript-eslint/no-require-imports" = "error"
-"@typescript-eslint/no-this-alias" = "error"
-"@typescript-eslint/no-unnecessary-type-constraint" = "error"
-"@typescript-eslint/no-unsafe-declaration-merging" = "error"
 "@typescript-eslint/no-unsafe-function-type" = "error"
 "@typescript-eslint/no-unused-expressions" = ["error", { allowShortCircuit = false, allowTernary = false }]
-"@typescript-eslint/no-unused-vars" = ["error", { varsIgnorePattern = "(?!)", argsIgnorePattern = "(?!)", caughtErrorsIgnorePattern = "(?!)", destructuredArrayIgnorePattern = "(?!)", ignoreRestSiblings = false }]
-"@typescript-eslint/no-wrapper-object-types" = "error"
-"@typescript-eslint/prefer-as-const" = "error"
-"@typescript-eslint/prefer-namespace-keyword" = "error"
-"@typescript-eslint/triple-slash-reference" = "error"
-"react-hooks/config" = "error"
-"react-hooks/error-boundaries" = "error"
-"react-hooks/exhaustive-deps" = "warn"
-"react-hooks/gating" = "error"
-"react-hooks/globals" = "error"
-"react-hooks/immutability" = "error"
-"react-hooks/incompatible-library" = "warn"
-"react-hooks/preserve-manual-memoization" = "error"
-"react-hooks/purity" = "error"
-"react-hooks/refs" = "error"
-"react-hooks/rules-of-hooks" = "error"
-"react-hooks/set-state-in-effect" = "error"
-"react-hooks/set-state-in-render" = "error"
-"react-hooks/static-components" = "error"
-"react-hooks/unsupported-syntax" = "warn"
-"react-hooks/use-memo" = "error"
+"@typescript-eslint/no-unused-vars" = ["error", { argsIgnorePattern = "(?!)", varsIgnorePattern = "(?!)", caughtErrorsIgnorePattern = "(?!)", destructuredArrayIgnorePattern = "(?!)", ignoreRestSiblings = false }]
+
+[[lint.overrides]]
+files = ["**/*.test.ts", "**/*.test.tsx"]
+
+[lint.overrides.rules]
+"@typescript-eslint/no-unsafe-type-assertion" = "off"
+"@typescript-eslint/require-await" = "off"
+"bun:test/expect-expect" = "error"
+"bun:test/no-commented-out-tests" = "error"
+"bun:test/no-conditional-expect" = "error"
+"bun:test/no-conditional-tests" = "error"
+"bun:test/no-disabled-tests" = "error"
+"bun:test/no-focused-tests" = "error"
+"bun:test/no-standalone-expect" = "error"
+"bun:test/prefer-snapshot-hint" = "error"
+"bun:test/require-to-throw-message" = "error"
+"bun:test/valid-describe-callback" = "error"
+"bun:test/valid-expect" = "error"
+"bun:test/valid-expect-in-promise" = "error"
+"bun:test/valid-title" = "error"
+"bun:test/warn-todo" = "error"
+"no-restricted-imports" = ["error", { paths = [{ name = "bun:test", importNames = ["mock", "jest", "vi", "setDefaultTimeout"], message = "Use the real implementation, MSW for the network and spyOn only to observe. Await the event instead of raising the timeout." }] }]
+"no-restricted-syntax" = ["error",
+  { selector = 'CallExpression[callee.property.name="catch"] > :function[body.type="BlockStatement"][body.body.length=0]', message = "Don't swallow a rejection; handle it or let it fail." },
+  { selector = 'CallExpression[callee.name="setTimeout"]', message = "Don't wait a fixed time in a test; await the operation or an event it emits." },
+  { selector = 'CallExpression[callee.object.name="Bun"][callee.property.name="sleep"]', message = "Don't wait a fixed time in a test; await the operation or an event it emits." },
+  { selector = 'CallExpression[callee.property.name=/^mock(Implementation|ReturnValue|ResolvedValue|RejectedValue)(Once)?$/]', message = "Don't replace behavior; use the real implementation and MSW for the network. Spies only observe." },
+  { selector = 'CallExpression[callee.object.name="vi"][callee.property.name="fn"][arguments.length>0]', message = "Don't replace behavior; use the real implementation and MSW for the network. Spies only observe." },
+  { selector = 'CallExpression[callee.object.name="vi"][callee.property.name=/^(mock|doMock|stubGlobal|stubEnv|setConfig|useFakeTimers)$/]', message = "Don't replace modules, globals, settings or time; use the real implementation and MSW for the network." },
+  { selector = 'AssignmentExpression[left.object.name="globalThis"]', message = "Don't replace globals in a test; use the real implementation and MSW for the network." },
+  { selector = 'CallExpression[callee.name=/^(test|it)$/][arguments.length>2]', message = "Don't raise a test's timeout; fix what makes it slow." },
+  { selector = 'CallExpression[callee.name=/^(test|it|describe)$/] > ObjectExpression > Property[key.name=/^(retry|repeats|timeout)$/]', message = "Don't retry a flaky test or raise its timeout; fix what makes it flaky or slow." },
+  { selector = 'CallExpression[callee.property.name="listen"][arguments.length=0]', message = "Start MSW with onUnhandledRequest: \"error\" (msw 2) or onUnhandledFrame: \"error\" (msw 3), so a request without a handler fails the test." },
+  { selector = 'CallExpression[callee.property.name=/^(listen|start)$/] > ObjectExpression:not(:has(Property[key.name=/^onUnhandled(Request|Frame)$/][value.value="error"]))', message = "Start MSW with onUnhandledRequest: \"error\" (msw 2) or onUnhandledFrame: \"error\" (msw 3), so a request without a handler fails the test." },
+]
+"no-restricted-properties" = ["error", { object = "process", property = "env", message = "Pass settings in instead of reading or changing process.env in a test." }]
