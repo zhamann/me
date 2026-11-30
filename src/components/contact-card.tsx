@@ -12,7 +12,6 @@ import {
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-/** How every page ends: an invitation, and an address to send it to. */
 export function ContactCard() {
   return (
     <Card className="gap-0 py-0 shadow-none md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">

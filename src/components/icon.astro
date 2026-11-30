@@ -1,8 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types"
 
+import { silhouetteInCurrentColor } from "@/lib/svg"
+
 interface Props extends HTMLAttributes<"svg"> {
-  /** A file in `src/icons`, without its extension. */
   name: string
 }
 
@@ -16,13 +17,7 @@ const files = import.meta.glob<string>("../icons/*.svg", {
 const source = files[`../icons/${name}.svg`]
 if (!source) throw new Error(`No icon named "${name}".`)
 
-// Every shape draws as one silhouette in the current text color.
-const viewBox = source.match(/viewBox="([^"]+)"/)?.[1]
-const body = source
-  .replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, "")
-  .replace(/<(title|style)>[\s\S]*?<\/\1>/g, "")
-  .replace(/\s(?:class|fill)="[^"]*"/g, "")
-  .trim()
+const { viewBox, body } = silhouetteInCurrentColor(source)
 ---
 
 <svg

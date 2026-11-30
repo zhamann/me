@@ -5,8 +5,7 @@ import { cn } from "@/lib/utils"
 
 const links = [
   { href: "/#projects", label: "Projects" },
-  // Phones have no room for every link, and this one is a scroll away.
-  { href: "/#experience", label: "Experience", phone: false },
+  { href: "/#experience", label: "Experience", hiddenOnPhones: true },
   { href: "/blog/", label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ]
@@ -23,7 +22,7 @@ const links = [
     <nav aria-label="Main" class="-mr-3">
       <ul class="flex items-center">
         {links.map((link) => (
-          <li class:list={[link.phone === false && "max-sm:hidden"]}>
+          <li class:list={["hiddenOnPhones" in link && "max-sm:hidden"]}>
             <a
               href={link.href}
               class={cn(buttonVariants({ variant: "ghost" }), "px-2.5 sm:px-3")}

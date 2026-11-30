@@ -1,13 +1,4 @@
 ---
-import {
-  IconActivityHeartbeat,
-  IconArrowsShuffle,
-  IconCloud,
-  IconKey,
-  IconSparkles,
-  IconTestPipe,
-} from "@tabler/icons-react"
-
 import { Drawing } from "@/components/drawing"
 import Icon from "@/components/icon.astro"
 import { ProjectCard } from "@/components/project-card"
@@ -16,30 +7,11 @@ import TenureRow from "@/components/tenure.astro"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import Layout from "@/layouts/main.astro"
-import { getProjects, projectPath, type Project } from "@/lib/projects"
+import { getProjects, projectCard, projectsByStatus } from "@/lib/projects"
 import { education, experience, site, skills, systems } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-const projects = await getProjects()
-const current = projects.filter((p) => p.data.status === "current")
-const retired = projects.filter((p) => p.data.status === "retired")
-
-const card = (project: Project) => ({
-  id: project.id,
-  href: projectPath(project),
-  name: project.data.name,
-  summary: project.data.summary,
-  tags: project.data.tags,
-})
-
-const systemIcons: Record<string, typeof IconKey> = {
-  "Process automation": IconArrowsShuffle,
-  "Identity and access": IconKey,
-  "Cloud infrastructure": IconCloud,
-  "AI integration": IconSparkles,
-  "Testing and CI": IconTestPipe,
-  "Production operations": IconActivityHeartbeat,
-}
+const { current, retired } = projectsByStatus(await getProjects())
 
 const container = "mx-auto max-w-6xl px-5 sm:px-8"
 const heading = "type-display text-4xl sm:text-5xl"
@@ -108,7 +80,7 @@ const heading = "type-display text-4xl sm:text-5xl"
       <ul class="mt-10 grid gap-5 md:grid-cols-2">
         {current.map((project, i) => (
           <li class={cn(i === 0 && "md:col-span-2")}>
-            <ProjectCard {...card(project)} wide={i === 0} />
+            <ProjectCard {...projectCard(project)} wide={i === 0} />
           </li>
         ))}
       </ul>
@@ -116,7 +88,7 @@ const heading = "type-display text-4xl sm:text-5xl"
       <ul class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {retired.map((project, i) => (
           <li class={i < 3 ? "lg:col-span-2" : "lg:col-span-3"}>
-            <ProjectCard {...card(project)} />
+            <ProjectCard {...projectCard(project)} />
           </li>
         ))}
       </ul>
@@ -178,7 +150,7 @@ const heading = "type-display text-4xl sm:text-5xl"
           <dt class="type-title text-xl">Systems</dt>
           <dd class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {systems.map((system) => {
-              const SystemIcon = systemIcons[system.name]
+              const SystemIcon = system.icon
               return (
                 <div>
                   <p class="flex items-center gap-2.5 text-lg">

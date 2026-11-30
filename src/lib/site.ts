@@ -1,4 +1,12 @@
-/** The words on the site, kept apart from the markup that sets them. */
+import {
+  IconActivityHeartbeat,
+  IconArrowsShuffle,
+  IconCloud,
+  IconKey,
+  IconSparkles,
+  IconTestPipe,
+  type Icon,
+} from "@tabler/icons-react"
 
 export const site = {
   name: "Zac Hamann",
@@ -27,7 +35,6 @@ export interface Role {
   description: string
 }
 
-/** One employer or institution, with one or more roles, newest first. */
 export interface Tenure {
   org: string
   place: string
@@ -114,7 +121,6 @@ export const education: Tenure[] = [
 
 export interface Skill {
   name: string
-  /** A file in `src/icons`, without its extension. */
   icon: string
 }
 
@@ -148,24 +154,35 @@ export const skills: { title: string; items: Skill[] }[] = [
   },
 ]
 
-/** Work that spans tools, with what it's done in. */
-export const systems: { name: string; tools: string[] }[] = [
+export const systems: { name: string; icon: Icon; tools: string[] }[] = [
   {
     name: "Process automation",
+    icon: IconArrowsShuffle,
     tools: ["Azure Functions", "Power Automate", "n8n"],
   },
-  { name: "Identity and access", tools: ["Entra ID", "Clerk", "WorkOS"] },
+  {
+    name: "Identity and access",
+    icon: IconKey,
+    tools: ["Entra ID", "Clerk", "WorkOS"],
+  },
   {
     name: "Cloud infrastructure",
+    icon: IconCloud,
     tools: ["Azure", "App Services", "Blob Storage", "Vercel"],
   },
   {
     name: "AI integration",
+    icon: IconSparkles,
     tools: ["RAG", "AI SDK", "OpenRouter", "Replicate"],
   },
-  { name: "Testing and CI", tools: ["Vitest", "GitHub Actions", "Docker"] },
+  {
+    name: "Testing and CI",
+    icon: IconTestPipe,
+    tools: ["Vitest", "GitHub Actions", "Docker"],
+  },
   {
     name: "Production operations",
+    icon: IconActivityHeartbeat,
     tools: ["Monitoring", "Incident response", "Migrations", "Backups"],
   },
 ]
