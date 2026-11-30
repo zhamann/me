@@ -11,4 +11,10 @@ describe("silhouetteInCurrentColor", () => {
       body: '<path d="M0 0h24v24H0z"/>',
     })
   })
+
+  it("leaves no style element behind when one is hidden inside another", () => {
+    const source =
+      '<svg viewBox="0 0 1 1"><sty<style>x</style>le>y</style><path d="M0 0"/></svg>'
+    expect(silhouetteInCurrentColor(source).body).toBe('<path d="M0 0"/>')
+  })
 })
