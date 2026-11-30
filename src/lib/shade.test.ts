@@ -5,9 +5,9 @@ import { shade } from "./shade"
 describe("shade", () => {
   it("splits where the ink changes, and not at spaces", () => {
     expect(shade(". :@@ #\n=-")).toEqual([
-      { shade: 0, text: ". :" },
-      { shade: -1, text: "@@ #\n" },
-      { shade: 1, text: "=-" },
+      { shade: 0, text: ". :", start: 0 },
+      { shade: -1, text: "@@ #\n", start: 3 },
+      { shade: 1, text: "=-", start: 8 },
     ])
   })
 

@@ -1,15 +1,9 @@
-// @ts-check
-
 import react from "@astrojs/react"
 import sitemap from "@astrojs/sitemap"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, fontProviders } from "astro/config"
 
-/**
- * The Unicode range Fontsource gives its latin-ext files.
- * @type {[string, ...string[]]}
- */
-const latinExt = [
+const fontsourceLatinExtUnicodeRange: [string, ...string[]] = [
   "U+0100-02BA",
   "U+02BD-02C5",
   "U+02C7-02CC",
@@ -29,15 +23,10 @@ const latinExt = [
   "U+A720-A7FF",
 ]
 
-// https://astro.build/config
 export default defineConfig({
   site: "https://zhamann.com",
   trailingSlash: "always",
   integrations: [react(), sitemap()],
-  // Preloaded in the layout and `optional`, so text never changes font after it's
-  // drawn. Files come from the installed packages, so builds download nothing.
-  // latin-ext is a family of its own because preloading can't pick one file
-  // from several of the same weight and style.
   fonts: [
     {
       name: "IBM Plex Sans",
@@ -71,7 +60,7 @@ export default defineConfig({
             ],
             weight: "100 700",
             style: "normal",
-            unicodeRange: latinExt,
+            unicodeRange: fontsourceLatinExtUnicodeRange,
           },
         ],
       },

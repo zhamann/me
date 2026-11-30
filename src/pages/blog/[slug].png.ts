@@ -10,14 +10,16 @@ import { site } from "@/lib/site"
 
 const require = createRequire(import.meta.url)
 
-// Satori can't read woff2, the only format the site's variable font comes in.
-function plexSans(weight: 400 | 600) {
+function plexSansWoffForSatori(weight: 400 | 600) {
   return readFile(
     require.resolve(
       `@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-${weight}-normal.woff`
     )
   )
 }
+
+const titleWord = (text?: string) =>
+  h("span", { style: { marginRight: 24 } }, text)
 
 export async function getStaticPaths() {
   const posts = await getPosts()
@@ -27,13 +29,19 @@ export async function getStaticPaths() {
   }))
 }
 
-/** A post's link preview: its title, ending in the site's amber cursor. */
 export const GET: APIRoute<{ post: Post }> = async ({ props }) => {
-  const [regular, semibold] = await Promise.all([plexSans(400), plexSans(600)])
+  const [regular, semibold] = await Promise.all([
+    plexSansWoffForSatori(400),
+    plexSansWoffForSatori(600),
+  ])
   const words = props.post.data.title.split(" ")
   const last = words.pop()
-  const word = (text?: string) =>
-    h("span", { style: { marginRight: 24 } }, text)
+  const lastWordWithCursor = h(
+    "div",
+    { style: { display: "flex", alignItems: "center" } },
+    titleWord(last),
+    h("div", { style: { width: 44, height: 84, background: "#ffb86b" } })
+  )
 
   const svg = await satori(
     h(
@@ -64,14 +72,8 @@ export const GET: APIRoute<{ post: Post }> = async ({ props }) => {
             letterSpacing: "-0.035em",
           },
         },
-        ...words.map(word),
-        // The cursor stays with the last word, so it's never alone on a line.
-        h(
-          "div",
-          { style: { display: "flex", alignItems: "center" } },
-          word(last),
-          h("div", { style: { width: 44, height: 84, background: "#ffb86b" } })
-        )
+        ...words.map((text) => titleWord(text)),
+        lastWordWithCursor
       ),
       h("div", { style: { fontSize: 36, color: "#a3a3a8" } }, site.name)
     ),

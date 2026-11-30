@@ -7,6 +7,7 @@ import SiteFooter from "@/components/site-footer.astro"
 import { buttonVariants } from "@/components/ui/button"
 import Layout from "@/layouts/main.astro"
 import { getPosts, type Post } from "@/lib/posts"
+import { splitOutHyphenatedWords } from "@/lib/typography"
 import { cn } from "@/lib/utils"
 
 export async function getStaticPaths() {
@@ -24,8 +25,7 @@ interface Props {
 const { post } = Astro.props
 const { title, summary, published } = post.data
 const { Content, headings } = await render(post)
-// Odd parts are hyphenated words, which shouldn't break at the hyphen.
-const titleParts = title.split(/(\S+-\S+)/)
+const titleParts = splitOutHyphenatedWords(title)
 const sections = headings.filter((heading) => heading.depth === 2)
 ---
 

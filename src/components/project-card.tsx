@@ -15,11 +15,9 @@ interface ProjectCardProps {
   name: string
   summary: string
   tags: string[]
-  /** Puts the words beside the drawing on wide screens. */
   wide?: boolean
 }
 
-/** A project: its drawing, and a line or two about it. */
 export function ProjectCard({
   id,
   href,
@@ -31,6 +29,8 @@ export function ProjectCard({
   return (
     <a
       href={href}
+      aria-labelledby={`project-${id}-name`}
+      aria-describedby={`project-${id}-summary`}
       className="group block h-full rounded-4xl outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
     >
       <Card
@@ -61,9 +61,14 @@ export function ProjectCard({
         >
           <CardHeader>
             <CardTitle className="text-2xl">
-              <h3 className="type-title">{name}</h3>
+              <h3 id={`project-${id}-name`} className="type-title">
+                {name}
+              </h3>
             </CardTitle>
-            <CardDescription className="text-base leading-relaxed">
+            <CardDescription
+              id={`project-${id}-summary`}
+              className="text-base leading-relaxed"
+            >
               {summary}
             </CardDescription>
           </CardHeader>

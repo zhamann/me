@@ -8,6 +8,7 @@
     "types": ["bun"],
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "noUncheckedIndexedAccess": true
   }
 }

@@ -1,15 +1,23 @@
-/** The characters set in lighter ink, from the darkest up. */
-const SHADES = [".:", "-=", "+x", "oX"]
+const INK_SHADES_DARKEST_FIRST = [".:", "-=", "+x", "oX"]
 
-/** Splits a drawing wherever the strength of its ink changes. */
+export interface ShadeRun {
+  shade: number
+  text: string
+  start: number
+}
+
 export function shade(text: string) {
-  const runs: { shade: number; text: string }[] = []
+  const runs: ShadeRun[] = []
+  let position = 0
   for (const char of text) {
     const last = runs.at(-1)
-    const at = SHADES.findIndex((shade) => shade.includes(char))
-    // Spaces and line breaks have no ink, so they join whatever is before them.
-    if (last && (/\s/.test(char) || last.shade === at)) last.text += char
-    else runs.push({ shade: at, text: char })
+    const ink = INK_SHADES_DARKEST_FIRST.findIndex((characters) =>
+      characters.includes(char)
+    )
+    const hasNoInk = /\s/.test(char)
+    if (last && (hasNoInk || last.shade === ink)) last.text += char
+    else runs.push({ shade: ink, text: char, start: position })
+    position += char.length
   }
   return runs
 }

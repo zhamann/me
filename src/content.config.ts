@@ -7,7 +7,6 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      /** One or two sentences, for the home page and search engines. */
       summary: z.string(),
       order: z.number(),
       status: z.enum(["current", "retired"]),
@@ -17,7 +16,6 @@ const projects = defineCollection({
         .default([]),
       image: image().optional(),
       imageAlt: z.string().optional(),
-      /** What the drawing in `src/art` shows. */
       drawing: z.string(),
     }),
 })
@@ -26,7 +24,6 @@ const posts = defineCollection({
   loader: glob({ base: "./src/content/posts", pattern: "*.md" }),
   schema: z.object({
     title: z.string(),
-    /** One or two sentences, for the blog page, feed, and search engines. */
     summary: z.string(),
     published: z.date(),
   }),

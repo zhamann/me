@@ -5,15 +5,13 @@ import { Font } from "astro:assets"
 
 import SiteHeader from "@/components/site-header.astro"
 import { site } from "@/lib/site"
+import { pageStructuredData } from "@/lib/structured-data"
 
 interface Props {
   title?: string
   description?: string
-  /** Keep the page out of search results. */
   hidden?: boolean
-  /** The preview shown when the page is shared, 1200 by 630. */
   image?: string
-  /** When an article came out. Pages without it aren't articles. */
   published?: Date
 }
 
@@ -28,29 +26,13 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL(image, Astro.site)
 
-const person = {
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  email: `mailto:${site.email}`,
-  sameAs: [site.github, site.linkedin],
-}
-
-const structuredData = {
-  "@context": "https://schema.org",
-  ...(published
-    ? {
-        "@type": "BlogPosting",
-        headline: title,
-        description,
-        url: canonical,
-        image: ogImage,
-        datePublished: published,
-        author: person,
-      }
-    : person),
-}
+const structuredData = pageStructuredData({
+  title,
+  description,
+  url: canonical,
+  image: ogImage,
+  published,
+})
 ---
 
 <!doctype html>
