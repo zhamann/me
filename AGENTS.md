@@ -6,15 +6,14 @@ Zac Hamann's personal site: who he is, the projects he's built, his experience, 
 
 - Astro, built as a static site and served by nginx. React components render at build time; the site ships no client JavaScript of its own.
 - shadcn/ui on Base UI, Tabler icons, Tailwind CSS 4.
-- Bun installs dependencies and runs scripts, at the exact version in `package.json`'s `packageManager`.
+- Bun installs packages and runs scripts.
 
 ## Commands
 
-- `bun run dev`: start the dev server.
-- `bun run build` / `bun run preview`: build the site and serve the build.
-- `bun run verify`: every check CI runs. `bun install` turns on Git hooks that format and lint staged files on commit and run `verify` on push.
-- `bun run lint` runs `bun lint` from the canary in `tools/lint` with the rules in `bunfig.toml`. It's the only linter: don't add oxlint, ESLint or a lint plugin package.
-- `bun fmt` formats with `.prettierrc`.
+- Scripts are the standard set: `dev`, `build`, `preview`, `verify`, `lint`, `format`, `typecheck`, `test`. Always use `bun run <script>`: bare `bun test` and `bun build` are Bun's own tools.
+- After a change, run `bun run verify` whole and read all of its output: not its parts, and not piped through `grep` or `tail`. It runs every check CI runs. `bun fmt` fixes formatting. Commits lint staged files; pushes run `verify` again.
+- `bun run lint` (Bun's canary in `tools/lint`, rules in `bunfig.toml`) is the only linter. Don't add another. Its type-aware rules need the types `bunx astro sync` generates.
+- `bun fmt` hands `.astro` files to Prettier, so Prettier and its Astro and Tailwind plugins stay installed.
 
 ## Code
 
@@ -51,4 +50,4 @@ Zac Hamann's personal site: who he is, the projects he's built, his experience, 
 - Branch names: `<type>/<short-description>`, e.g. `feat/case-studies`.
 - PR titles and commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `build:`, `docs:`, `test:`, `refactor:`).
 - PRs are squash-merged once CI passes.
-- Each PR carries its own tests and README updates.
+- Each PR carries its own tests, and updates README when it changes what README documents.
