@@ -184,6 +184,13 @@
   text-decoration-color: var(--ink);
   text-underline-offset: 0.2em;
 }
+/* A post's drawings sit on a card, so their dark ground reads as a frame. */
+.typeset img {
+  width: 100%;
+  margin-block: 2.5em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
 
 /* Badges carry information, so they're set at the same small size as other text. */
 [data-slot="badge"] {
