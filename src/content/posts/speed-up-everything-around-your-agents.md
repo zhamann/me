@@ -22,7 +22,7 @@ It also made CI a lot faster. Kilo is the clearest example. In the week before t
 
 An agent can't call a change done until CI passes, so it waits on CI on almost every change it makes. Getting that under a minute adds up quickly.
 
-I was nervous about changing that much at once, so the agent compared the old tools and the new ones side by side first. It planted type errors, lint violations, and bugs in the code to make sure both setups caught the same things before we switched.
+Before we switched, the agent compared the old tools and the new ones side by side. It planted type errors, lint violations, and bugs in the code to make sure both setups caught the same things.
 
 ## Much stricter linting
 
