@@ -59,7 +59,7 @@
     "bun"
   ],
   "overrides": {
-    "fflate": "0.7.5"
+    "fflate": "^0.7.5"
   },
   "workspaces": [
     "tools/lint"
