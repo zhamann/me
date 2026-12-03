@@ -10,9 +10,7 @@ Most of that information was already in my budgeting app. I was on the free tier
 
 ## What changed when my agent could see everything
 
-I didn't find anything that already existed that would fix this, so I built [Beka](/projects/beka/) with the help of an agent. It took roughly three days from nothing, and upkeep has been very minimal. Now my agent can look at my complete financial situation before it answers a question. It helped me create an 18-month budgeting plan for the move, and we went through different scenarios on the best way to prepare for it. I didn't have to explain my finances first.
-
-_Update, December 2026: I've since rewritten Beka as a command-line tool, since my agent was the only one using it. The idea is the same._
+I didn't find anything that already existed that would fix this, so I built [Beka](/projects/beka/) (which is actually now a CLI!) with the help of an agent. It took roughly three days from nothing, and upkeep has been very minimal. Now my agent can look at my complete financial situation before it answers a question. It helped me create an 18-month budgeting plan for the move, and we went through different scenarios on the best way to prepare for it. I didn't have to explain my finances first.
 
 That's when I realized how much value there is in small, self-hosted apps that put the agent first. A lot of people are stuck trying to get their existing solutions to work with their agent. I think they'd get more out of an app that was made for it.
 

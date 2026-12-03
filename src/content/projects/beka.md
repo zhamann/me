@@ -8,7 +8,7 @@ links:
   - label: Source on GitHub
     href: https://github.com/zhamann/beka
 image: ../../assets/projects/beka.jpg
-imageAlt: "A terminal where an agent finds a Beka command with `beka search`, reads its fields with `beka schema`, previews a change with `--dry-run`, and renders the overview page, shown beside it with a typical month’s income flowing into recurring payments, spending, and what’s left over."
+imageAlt: "An agent asked whether a household can put an extra $500 a month toward the mortgage. It runs `beka search`, `beka overview`, and `beka recurring`, then answers with a typical month’s income, recurring payments, spending, and what’s left over."
 drawing: "A half-shekel coin with an arch over two bars."
 ---
 
