@@ -13,11 +13,11 @@ export const site = {
   url: "https://zhamann.com",
   title: "Zac Hamann, full-stack software engineer",
   description:
-    "Zac Hamann is a full-stack software engineer working in TypeScript, React, Next.js, SQL, and Azure, and the maker of RaceThere, Kilo, Beka, Manna, and Yehi.",
+    "Zac Hamann is a full-stack software engineer working in TypeScript, React, Next.js, SQL, and Azure, and the maker of RaceNear, Kilo, Beka, Manna, and Yehi.",
   role: "Full-stack software engineer",
   intro: [
     "I work at an investment advisory firm, where I went from intern to owner of the firm’s software platform in five years. I design, test, and run its internal and client-facing applications.",
-    "After hours I ship my own products. They include a race directory with 1,000+ weekly users, a strength coach you text, and open-source tools for money, recipes, and video.",
+    "After hours I ship my own products. They include a race directory that finds races near you, a strength coach you text, and open-source tools for money, recipes, and video.",
   ],
   contact: {
     heading: "Ask me how any of it works.",
