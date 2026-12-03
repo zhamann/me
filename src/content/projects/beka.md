@@ -1,59 +1,60 @@
 ---
 name: Beka
-summary: "A self-hosted finance app built for AI. It works out paychecks the way payroll does, tracks spending and recurring payments from CSV imports, and gives an agent the data over MCP instead of access to the bank."
+summary: "A command-line tool that keeps a household's financial records for an AI agent. The agent finds the right command with `beka search`, previews every change, and never needs a bank login."
 order: 3
 status: current
-tags: [Astro, SQLite, MCP]
+tags: [Rust, SQLite, CLI]
 links:
   - label: Source on GitHub
     href: https://github.com/zhamann/beka
 image: ../../assets/projects/beka.jpg
-imageAlt: "Beka’s Dashboard on a laptop, with this month’s spending so far drawn against a usual month, and a phone showing a typical month’s income flowing into recurring payments, spending, and what’s left over."
+imageAlt: "An agent asked whether a household can put an extra $500 a month toward the mortgage. It runs `beka search`, `beka overview`, and `beka recurring`, then answers with a typical month’s income, recurring payments, spending, and what’s left over."
 drawing: "A half-shekel coin with an arch over two bars."
 ---
 
-[Beka](https://github.com/zhamann/beka) is a self-hosted finance app built for AI, open source under the AGPL. It shows a household's financial picture as it stands today, including what each paycheck deposits, what we spend by category each month, recurring payments, accounts and net worth, loans ranked by interest rate, and which credit card earns the most where. An AI agent reads and updates the same data over MCP.
+[Beka](https://github.com/zhamann/beka) is a command-line tool, open source under the AGPL, that keeps a household's financial records in one SQLite file on your computer: accounts, transactions by category, recurring payments, paystubs, and notes. From them it works out what each month brought in, where it went, which bills repeat, and what needs attention.
 
 ## Why I built it
 
 I wanted personalized financial advice from AI, without connecting my bank accounts to ChatGPT or Claude to get it.
 
-So I replaced my budgeting app with Beka. My data stays on my home server, and my agent reads it over MCP. Beka shows where things stand and leaves planning to the agent, so a question like "can we afford a house?" gets an answer grounded in our actual paychecks, spending, and debts.
+The first Beka was a self-hosted web app with an MCP server. Then I noticed I almost never opened it. I asked my agent, and the agent did the rest. So I rewrote it in Rust as a CLI, with the agent as its main user. Beka records what happened and leaves planning to the agent, so a question like "can we afford a house?" gets an answer grounded in our actual income, spending, and bills.
 
 ## Built for an agent
 
-- Settings creates agent keys. Each key is shown once, stored only as a hash, reaches nothing but the `/mcp` endpoint, and can be revoked.
-- The agent starts from an overview of the month and every reminder about out-of-date data, like an old balance or a month of transactions not imported yet, so it knows what to check before relying on a number.
-- Tools return what the app computes, including paychecks, 12-month spending averages, recurring payments, debts ranked by rate, and the best card for each category.
-- For anything else, the agent can run SQL. Each query runs in its own process on a read-only connection, with an authorizer that allows only reads, a five-second time limit, and a 500-row cap.
-- The agent's write tools are generated from the same operations behind the app's forms, so it can make any change I can, and the change log marks each one "Agent".
+- Setup is one line in `AGENTS.md`: "Use the `beka` CLI for household finances. Start with `beka search "<task>"`."
+- The agent works in three steps. `beka search` finds the commands for a task, ranked by how rare each matching word is. `beka schema` lists a command's fields. Then it runs the command.
+- Each command is defined once in Rust, with a summary written for an agent and keywords for search. That one definition produces its flags, its schema, its search entry, and its `--help`, so they can't drift apart.
+- Every result is JSON on stdout, and every error is one readable sentence on stderr. A mistyped command lists the closest matches.
+- For anything the commands don't cover, `beka sql` runs one read-only query with a five-second limit.
+- Notes carry what the records don't show yet, like "we start a monthly donation in March". The views include them, so the next agent knows without being told again.
 
-## Paychecks
+## Safe to hand to an agent
 
-Beka works out each paycheck the way payroll does, covering federal withholding from the Form W-4, Social Security, Medicare, state and local tax, pre-tax deductions like a 401(k) or HSA, employer contributions, and deposit splits. A calendar of every payday this year checks each expected deposit against the transactions I've imported. Each January's release adds that year's federal tax tables.
+- Every write takes `--dry-run`, which runs it in a transaction, prints exactly what would change, and rolls back. Deletes need `--force`.
+- Triggers on every table log each change with the row before and after, however it was made.
+- The schema enforces the rules with `CHECK`, `UNIQUE`, and foreign keys, and a violation comes back as a sentence a person can read.
+- The first change each day copies the database into `backups/` and keeps the last 14.
 
 ## Spending and recurring payments
 
-- Transactions come in as a CSV, never through a bank login. The Import page writes instructions for the AI that prepares each upload, including how I've categorized each merchant so far.
-- A preview flags problems and rows categorized differently than usual before anything is saved, transactions already imported are skipped, and any import can be undone.
-- Beka spots merchants charging on a steady schedule and asks once whether each is recurring. Bills that swing count at their yearly average, and Beka asks when an expected charge stops showing up.
-- The Dashboard draws this month's spending day by day against a usual month, and where a typical month goes, as a flow from income into recurring payments, spending, and what's left over.
+- Transactions come in as a CSV, never through a bank login. `beka import guide` writes instructions for the agent preparing the file, including how I've categorized each merchant so far.
+- Any problem rejects the whole file and names every bad line, transactions already stored are skipped, and any import can be undone.
+- Beka links charges to recurring payments as they're imported, then suggests merchants that charge on a steady schedule. A dismissed suggestion stays quiet.
+- Paystubs explain each paycheck's gross pay, taxes, and deductions beside the deposit.
 
-## Privacy and backups
+## Pages for people
 
-- Without a password, Beka answers only at addresses that can't belong to another site, like `localhost`, `.local`, or `.ts.net`, so a web page I visit can't use DNS rebinding to read my data. With a household password, each device signs in once.
-- It copies its database once a day and keeps 30 days of backups. A restore first backs up the data it replaces, so I can switch back.
-- Migrations are versioned in SQLite and applied on startup, so upgrading is a `docker compose pull`.
+`beka render` writes one self-contained HTML page for the overview, spending, income, or recurring payments, with inline SVG charts and embedded fonts. It needs no network and no server.
 
 ## Release pipeline
 
-- GitHub Actions runs lint, format checks, type-checking, 130+ Vitest tests, a production build, and a Docker build on every pull request.
-- Pushing a version tag reruns those checks and publishes `linux/amd64` and `linux/arm64` images to GitHub Container Registry.
+- GitHub Actions checks that no real financial data is in the repository, then runs `rustfmt`, Clippy with warnings as errors, and 100+ tests against real SQLite databases built from a made-up household.
+- Pushing a version tag builds binaries for macOS on Apple silicon and Linux on x86_64 and arm64, and publishes them with checksums.
 
 ## Stack
 
-- Astro with server rendering, React islands, and Astro Actions
-- SQLite through Node's built-in `node:sqlite`, with WAL mode and versioned migrations
-- A hand-written MCP server over JSON-RPC, with no SDK
-- Recharts, Tailwind CSS, and shadcn/ui
-- Vitest, GitHub Actions, and Docker
+- Rust, with clap for parsing
+- SQLite through rusqlite, with `STRICT` tables, triggers, and numbered migrations
+- Hand-written SVG charts and HTML pages
+- GitHub Actions
