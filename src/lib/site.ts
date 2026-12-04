@@ -23,7 +23,7 @@ export const site = {
     heading: "Ask me how any of it works.",
     text: "I’m happy to get into the details, whether that’s a design decision, a tool I picked, a bug you found, or something you’d like to build. Email is the best way to reach me.",
   },
-  email: "hi@zhamann.com",
+  email: "contact@zhamann.com",
   github: "https://github.com/zhamann",
   linkedin: "https://www.linkedin.com/in/zhamann",
   artios: "https://artios.dev",
