@@ -1,7 +1,7 @@
 ---
 name: Coached
 summary: "A multi-tenant SaaS platform for fitness coaches, with organization-scoped roles, reusable program and check-in templates, and separate portals for coaches and clients."
-order: 7
+order: 8
 status: retired
 tags: ["Next.js", Postgres, TypeScript]
 image: ../../assets/projects/coached.jpg

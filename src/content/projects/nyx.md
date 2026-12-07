@@ -1,7 +1,7 @@
 ---
 name: Nyx
 summary: "A conversational iOS sleep coach that combined chat with what it learned at onboarding to recommend specific changes to your habits."
-order: 10
+order: 11
 status: retired
 tags: [React Native, Expo, "Next.js"]
 image: ../../assets/projects/nyx.jpg

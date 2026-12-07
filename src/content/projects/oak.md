@@ -1,7 +1,7 @@
 ---
 name: Oak
 summary: "An iOS app for experienced lifters that put workout logging, program management, and Apple Health data in front of an AI coach grounded in each person’s training history."
-order: 6
+order: 7
 status: retired
 tags: [React Native, Expo, Convex]
 image: ../../assets/projects/oak.jpg

@@ -1,7 +1,7 @@
 ---
 name: ChatAvatars
 summary: "A multi-tenant platform for shared AI assistants, with per-organization prompts, model settings, PDF knowledge bases, and access controls."
-order: 8
+order: 9
 status: retired
 tags: ["Next.js", Postgres]
 image: ../../assets/projects/chatavatars.jpg
