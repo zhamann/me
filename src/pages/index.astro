@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import Layout from "@/layouts/main.astro"
 import { getProjects, projectCard, projectsByStatus } from "@/lib/projects"
+import { isWideCard } from "@/lib/wide-cards"
 import { education, experience, site, skills, systems } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -79,8 +80,11 @@ const heading = "type-display text-4xl sm:text-5xl"
       </h2>
       <ul class="mt-10 grid gap-5 md:grid-cols-2">
         {current.map((project, i) => (
-          <li class={cn(i === 0 && "md:col-span-2")}>
-            <ProjectCard {...projectCard(project)} wide={i === 0} />
+          <li class={cn(isWideCard(i, current.length) && "md:col-span-2")}>
+            <ProjectCard
+              {...projectCard(project)}
+              wide={isWideCard(i, current.length)}
+            />
           </li>
         ))}
       </ul>
