@@ -1,7 +1,7 @@
 ---
 name: Burst
 summary: "An iOS writing coach for X, Reddit, LinkedIn, and Medium. It scored the draft you wrote and returned prioritized feedback instead of writing the post for you."
-order: 9
+order: 10
 status: retired
 tags: [React Native, Expo, "Next.js"]
 image: ../../assets/projects/burst.jpg
