@@ -1,6 +1,6 @@
 ---
 name: Jethro
-summary: "An open-source CLI that runs AI agent jobs on a schedule on your own computer. Each agent works in an operating-system sandbox, a second agent reviews its work, and reports on whatever schedule you set tell you what needs you."
+summary: "An open-source CLI that runs AI agent jobs on a schedule on your own computer. Each agent works in an operating-system sandbox, a second agent reviews its work, and a report on whatever schedule you set tells you what needs you."
 order: 6
 status: current
 tags: [Rust, SQLite, CLI]
@@ -33,8 +33,8 @@ Jethro treats a scheduled agent the way you'd treat a capable person you've hand
 
 - The agent's shell runs in the operating system's sandbox: Seatbelt on macOS, and bubblewrap or Landlock on Linux. It can write only its own folder, reach no network, and read none of your keys.
 - Anything that touches the outside world goes through a short list of commands you wrote, which Jethro runs for the agent over MCP. Each command declares whether it reads, changes, or contacts.
-- Commands that change something refuse until the job is switched on, so a new job only rehearses.
-- An agent can't run a command that sends a message or spends money. It can only propose one, and it runs only when you approve that exact action. If a file it names has changed since, approval refuses.
+- Jethro won't run a command that changes something until you switch the job on, so a new job can only rehearse.
+- An agent can't run a command that sends a message or spends money. It can only propose one, and it runs only when you approve that exact action. If a file the action names has changed since the agent proposed it, Jethro refuses the approval.
 - Secrets are files only you can read, passed to the one command that declares them. Agents get none.
 
 ## A second pair of eyes
@@ -49,7 +49,7 @@ A job can have a second agent, one that didn't write the draft, review it before
 - Saving a report means the next one covers only what happened since.
 - Any job can also deliver its own result the moment it finishes, and a result that couldn't be delivered counts as failed.
 
-Nothing is retried by itself, because a retry loop is how an unattended agent burns a usage allowance overnight.
+Jethro never retries a failed run on its own, because a retry loop is how an unattended agent burns a usage allowance overnight.
 
 ## Built for an agent too
 

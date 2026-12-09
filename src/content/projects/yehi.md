@@ -22,12 +22,12 @@ It does one thing. There's no editor, no timeline UI, and no browser. A spec goe
 
 A real 64-second 1080×1920 social video, with 14 scenes, kinetic type, camera shake, grain, and a dozen shader passes, took 115 seconds to render in the Python and numpy renderer Yehi replaced. On the same Apple M4, Yehi takes 9 seconds in H.264 and 5.3 in HEVC. A still or a sheet of twelve labeled frames takes under a second.
 
-The compositor alone runs at about 600 frames a second at 1080×1920. The rest is the encoder.
+The compositor alone runs at about 600 frames a second at 1080×1920. The encoder takes the rest of the time.
 
 ## How it works
 
 - The spec is parsed and validated once, then images and masks are decoded and mipmapped in parallel, text is shaped into a shared glyph atlas, and shader layers are checked and compiled.
-- Evaluating the layer tree at a time gives one buffer of instanced quads and a few operations. Consecutive quads with the same texture batch into one draw.
+- Evaluating the layer tree at a given moment gives one buffer of instanced quads and a few operations. Consecutive quads with the same texture batch into one draw.
 - The GPU composites premultiplied color in 16-bit float, then converts it to dithered BT.709 YUV in a compute shader, so the CPU copies only 3 MB a frame.
 - Four frames are in flight. While the GPU draws one, earlier ones are copied back and piped to ffmpeg on another thread, which encodes with VideoToolbox on macOS, NVENC on NVIDIA, or x264 and x265 elsewhere.
 - Because a frame depends only on its time, a render can be split across processes or machines and the parts joined.
