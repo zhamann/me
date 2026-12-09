@@ -18,7 +18,7 @@ drawing: "A half-shekel coin with an arch over two bars."
 
 I wanted personalized financial advice from AI, without connecting my bank accounts to ChatGPT or Claude to get it.
 
-The first Beka was a self-hosted web app with an MCP server. Then I noticed I almost never opened it. I asked my agent, and the agent did the rest. So I rewrote it in Rust as a CLI, with the agent as its main user. Beka records what happened and leaves planning to the agent, so a question like "can we afford a house?" gets an answer grounded in our actual income, spending, and bills.
+The first Beka was a self-hosted web app with an MCP server. Then I noticed I almost never opened it. I asked my agent instead, and it looked up the answers. So I rewrote it in Rust as a CLI, with the agent as its main user. Beka records what happened and leaves planning to the agent, so a question like "can we afford a house?" gets an answer grounded in our actual income, spending, and bills.
 
 ## Built for an agent
 
@@ -27,7 +27,7 @@ The first Beka was a self-hosted web app with an MCP server. Then I noticed I al
 - Each command is defined once in Rust, with a summary written for an agent and keywords for search. That one definition produces its flags, its schema, its search entry, and its `--help`, so they can't drift apart.
 - Every result is JSON on stdout, and every error is one readable sentence on stderr. A mistyped command lists the closest matches.
 - For anything the commands don't cover, `beka sql` runs one read-only query with a five-second limit.
-- Notes carry what the records don't show yet, like "we start a monthly donation in March". The views include them, so the next agent knows without being told again.
+- Notes carry what the records don't show yet, like "we start a monthly donation in March". Beka's overview and reports include them, so the next agent knows without being told again.
 
 ## Safe to hand to an agent
 
@@ -39,9 +39,9 @@ The first Beka was a self-hosted web app with an MCP server. Then I noticed I al
 ## Spending and recurring payments
 
 - Transactions come in as a CSV, never through a bank login. `beka import guide` writes instructions for the agent preparing the file, including how I've categorized each merchant so far.
-- Any problem rejects the whole file and names every bad line, transactions already stored are skipped, and any import can be undone.
-- Beka links charges to recurring payments as they're imported, then suggests merchants that charge on a steady schedule. A dismissed suggestion stays quiet.
-- Paystubs explain each paycheck's gross pay, taxes, and deductions beside the deposit.
+- If any line has a problem, Beka rejects the whole file and names every bad line, transactions already stored are skipped, and any import can be undone.
+- Beka links charges to recurring payments as they're imported, then suggests merchants that charge on a steady schedule. Beka doesn't repeat a suggestion you've dismissed.
+- Each paystub sits beside its deposit and breaks down the gross pay, taxes, and deductions.
 
 ## Pages for people
 

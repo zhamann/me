@@ -6,7 +6,7 @@ published: 2026-12-01
 
 I've been letting agents do most of the work on my projects. Since November 1, they've written almost 200 pull requests across six of them. Somewhere along the way, I noticed that a lot of their time wasn't going into the work itself. It was going into figuring out how each project was set up, and into rounds of fixing things that a tool could have caught right away.
 
-All of that was set up for me. Each project had grown its own mix of tools over time, and I knew them well enough that it never really mattered. An agent starts fresh every time, so it has to work all of that out again on every change.
+Each project's setup had been built around me. Each project had grown its own mix of tools over time, and I knew them well enough that it never really mattered. An agent starts fresh every time, so it has to work all of that out again on every change.
 
 ## One toolchain everywhere
 

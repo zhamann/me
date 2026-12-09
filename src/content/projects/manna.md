@@ -35,7 +35,7 @@ Cook mode is built for a phone propped up on the counter.
 
 ## Recipes
 
-- Each section gets one of eight colors, and its recipe pages, cook mode, and the sidebar beside them take it on.
+- Each section gets one of eight colors, and its recipes show that color in the sidebar, on their pages, and in cook mode.
 - The home page shows the recipes opened most recently and the newest ones added. If cook mode was left partway through a recipe, it offers to pick up at that step.
 - Recipes hold a description, servings, prep and cook times, a source link, ingredients, steps, and notes.
 - The editor gives each ingredient and step its own row. Enter adds the next row, and pasting a whole list splits it into rows.
@@ -46,7 +46,7 @@ Cook mode is built for a phone propped up on the counter.
 Pasting a recipe page's address fills in the New recipe form to check before saving.
 
 - Manna reads the schema.org recipe data most recipe sites publish for search engines.
-- Importing makes the server fetch a page, so it connects only to public addresses. It refuses `localhost`, private networks, and link-local addresses like cloud metadata services, including through redirects and DNS.
+- Importing makes the server fetch a page, so Manna connects only to public addresses. It refuses `localhost`, private networks, and link-local addresses like cloud metadata services, including through redirects and DNS.
 - Some big sites turn away requests that don't come from a browser, and some only add their recipe once the page's scripts run. For those, Manna can hand the page to a Firecrawl API, either Firecrawl Local on the same server or Firecrawl Cloud, to load it in a browser and read the recipe from the result.
 
 ## Backups
@@ -62,7 +62,7 @@ A self-hosted app is only as good as its recovery story, so backups are part of 
 
 - GitHub Actions runs lint, format checks, type-checking, Vitest, a production build, and a Docker build on every pull request.
 - Pushing a version tag reruns those checks, confirms the tag matches `package.json`, and publishes `linux/amd64` and `linux/arm64` images to GitHub Container Registry. Prerelease tags never move `latest`, and each release publishes GitHub release notes listing the pull requests merged since the last one.
-- Because the app has no accounts, it sends security headers that block framing, so another site can't trick a click into a restore or delete.
+- Because the app has no accounts, it sends security headers that block framing, so another site can't trick you into clicking restore or delete.
 
 ## Stack
 
