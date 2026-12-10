@@ -24,6 +24,7 @@ Zac Hamann's personal site: who he is, the projects he's built, his experience, 
 ## Tests
 
 - Use the real implementation. Use spies only to observe.
+- The `test` script runs in `America/Los_Angeles`: `bun test` defaults to UTC, which hides code that depends on the local zone.
 - Put tests beside their subject as `name.test.ts`. Modules that import `astro:content` can't run under `bun test`, so keep logic worth testing in plain modules.
 
 ## Content
@@ -50,4 +51,4 @@ Zac Hamann's personal site: who he is, the projects he's built, his experience, 
 - Branch names: `<type>/<short-description>`, e.g. `feat/case-studies`.
 - PR titles and commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `build:`, `docs:`, `test:`, `refactor:`).
 - PRs are squash-merged once CI passes.
-- Each PR carries its own tests, and updates README when it changes what README documents.
+- Each PR tests the behavior it changes, and updates README when it changes what README documents. Keep a test only if a realistic mistake would fail it and nothing else would catch that mistake; a change that alters no behavior, such as copy or a constant, needs no test.
