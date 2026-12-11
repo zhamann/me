@@ -24,7 +24,7 @@ Zac Hamann's personal site: who he is, the projects he's built, his experience, 
 ## Tests
 
 - Use the real implementation. Use spies only to observe.
-- The `test` script runs in `America/Los_Angeles`: `bun test` defaults to UTC, which hides code that depends on the local zone.
+- Tests run in `America/Los_Angeles`, set in `.env.test`: `bun test` defaults to UTC, which hides code that depends on the local zone.
 - Put tests beside their subject as `name.test.ts`. Modules that import `astro:content` can't run under `bun test`, so keep logic worth testing in plain modules.
 
 ## Content

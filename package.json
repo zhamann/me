@@ -17,7 +17,7 @@
     "typecheck": "astro check --noSync",
     "check:lockfile": "bun tools/check-lockfile.mjs",
     "check:tests": "bun tools/check-tests.mjs",
-    "test": "TZ=America/Los_Angeles bun test --isolate",
+    "test": "bun test --isolate --env-file=.env.test",
     "verify": "astro sync && bun run --parallel --no-exit-on-error lint typecheck format:check check:tests test",
     "prepare": "[ -n \"$CI\" ] || git config core.hooksPath .githooks || true"
   },
